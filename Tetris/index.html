@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris - Enhanced Edition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="header-top">
+                <div class="logo-container">
+                    <div class="tetris-logo">TETRIS</div>
+                </div>
+                8.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="theme-icon moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="theme-selector">
+                <label for="theme-select">Theme:</label>
+                <select id="theme-select">
+                    <option value="origami">Origami</option>
+                    <option value="nature">Nature</option>
+                    <option value="futuristic">Futuristic Tech</option>
+                    <option value="pixel">Pixel Art</option>
+                    <option value="architectural">Architectural</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar left">
+                <div class="info-panel">
+                    <h2>Score</h2>
+                    <div id="score" class="score-value">0</div>
+                    
+                    <h2>Level</h2>
+                    <div class="level-control">
+                        <button id="level-decrease" class="level-btn">-</button>
+                        <div class="level-display">
+                            <div id="level" class="level-value">1</div>
+                            <div id="multiplier" class="multiplier-value">x1</div>
+                        </div>
+                        <button id="level-increase" class="level-btn">+</button>
+                    </div>
+                    
+                    <h2>Lines</h2>
+                    <div id="lines" class="lines-value">0</div>
+                </div>
+
+                <div class="next-pieces">
+                    <h2>Next</h2>
+                    <canvas id="next-canvas" width="120" height="360"></canvas>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <canvas id="game-canvas" width="300" height="600"></canvas>
+                <div id="game-over" class="game-over hidden">
+                    <h2>Game Over</h2>
+                    <p>Final Score: <span id="final-score">0</span></p>
+                    <button id="restart-btn">Play Again</button>
+                </div>
+                <div id="feedback" class="feedback"></div>
+            </div>
+
+            <div class="sidebar right">
+                <div class="controls-panel">
+                    <h2>Controls</h2>
+                    <div class="control-item">
+                        <span>← →</span> Move
+                    </div>
+                    <div class="control-item">
+                        <span>↑</span> Rotate
+                    </div>
+                    <div class="control-item">
+                        <span>↓</span> Soft Drop
+                    </div>
+                    <div class="control-item">
+                        <span>Space</span> Hard Drop
+                    </div>
+                    <div class="control-item">
+                        <span>P</span> Pause
+                    </div>
+                </div>
+
+                <div class="audio-controls">
+                    <h2>Audio</h2>
+                    <div class="audio-item">
+                        <label>Music:</label>
+                        <input type="range" id="music-volume" min="0" max="100" value="70">
+                        <span id="music-volume-value">70%</span>
+                    </div>
+                    <div class="audio-item">
+                        <label>SFX:</label>
+                        <input type="range" id="sfx-volume" min="0" max="100" value="80">
+                        <span id="sfx-volume-value">80%</span>
+                    </div>
+                    <button id="mute-btn">Mute</button>
+                </div>
+
+                <div class="high-score">
+                    <h2>High Score</h2>
+                    <div id="high-score" class="high-score-value">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button id="start-btn" class="start-btn">Start Game</button>
+            <button id="pause-btn" class="pause-btn hidden">Pause</button>
+        </div>
+    </div>
+
+    <script src="js/difficulty.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/theme-toggle.js"></script>
+</body>
+</html>
+

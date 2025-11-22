@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4-turbo-preview}
+      - VECTOR_DB_PATH=./vector_db
+      - UPLOAD_FOLDER=./uploads
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/vector_db:/app/vector_db
+    restart: unless-stopped
+
