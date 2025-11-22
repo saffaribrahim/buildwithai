@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language AI - Welcome</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/accessibility.css">
+    <link rel="stylesheet" href="css/utils.css">
+</head>
+<body>
+    <div class="ai-search-bar-container">
+        <div class="header-top">
+            <div class="website-name">Language AI</div>
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+                <svg class="theme-icon sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="theme-icon moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="search-bar-wrapper">
+            <button class="search-submit-btn" id="search-submit-btn" title="Search">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                </svg>
+            </button>
+            <div class="search-modes">
+                <button class="search-mode-btn" data-mode="random" title="Random Question">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z"/>
+                        <path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z"/>
+                    </svg>
+                </button>
+                <button class="search-mode-btn" data-mode="suggestions" title="Suggestions">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451.081.082.381 1.29-.087zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                    </svg>
+                </button>
+            </div>
+            <input type="text" id="ai-search-input" class="ai-search-input" placeholder="Posez une question. Tapez @ pour mentions et / pour raccourcis." autocomplete="off" aria-label="AI Search - Ask questions about language learning" aria-describedby="search-help">
+            <div id="search-help" class="sr-only">Type @ for mentions, / for shortcuts, or ask any language learning question</div>
+            <div class="search-actions">
+                <button class="search-action-btn" title="Clear" id="clear-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM5.354 4.646L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708z"/>
+                    </svg>
+                </button>
+                <button class="search-action-btn" title="Generate Response" id="generate-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 0z"/>
+                        <path d="M4 3a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-1 0v-5A.5.5 0 0 1 4 3zm8 0a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-1 0v-5A.5.5 0 0 1 12 3z"/>
+                        <path d="M2 6a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3A.5.5 0 0 1 2 6zm12 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 1 .5-.5z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="search-results hidden" id="search-results"></div>
+    </div>
+
+    <div class="welcome-container">
+        <div class="welcome-card">
+            <h1>Language AI</h1>
+            <p class="subtitle">Hello! I'm your professeur de langues. What language do you want to practice today?</p>
+            
+            <div class="language-selection">
+                <label for="language-select">Select Language:</label>
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                    <option value="de">German</option>
+                    <option value="it">Italian</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="ja">Japanese</option>
+                    <option value="zh">Chinese</option>
+                </select>
+            </div>
+            
+            <div class="goal-selection">
+                <p class="question">What's your goal for today?</p>
+                <div class="goal-cards">
+                    <div class="goal-card" data-goal="travel">
+                        <span class="goal-icon">✈️</span>
+                        <span class="goal-text">Travel</span>
+                    </div>
+                    <div class="goal-card" data-goal="exam">
+                        <span class="goal-icon">📝</span>
+                        <span class="goal-text">Exam Prep</span>
+                    </div>
+                    <div class="goal-card" data-goal="business">
+                        <span class="goal-icon">💼</span>
+                        <span class="goal-text">Business</span>
+                    </div>
+                    <div class="goal-card" data-goal="creative">
+                        <span class="goal-icon">✍️</span>
+                        <span class="goal-text">Creative Writing</span>
+                    </div>
+                    <div class="goal-card" data-goal="casual">
+                        <span class="goal-icon">💬</span>
+                        <span class="goal-text">Casual Conversation</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scenario-selection hidden" id="scenario-selection">
+                <p class="question">Choose a scenario:</p>
+                <div class="scenario-cards" id="scenario-cards">
+                </div>
+            </div>
+            
+            <div class="mode-selection hidden" id="mode-selection">
+                <p class="question">Choose learning mode:</p>
+                <div class="mode-options">
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="casual" checked>
+                        <span>Home Work</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="bilingual">
+                        <span>Série</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="immersion">
+                        <span>Importance</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="exam">
+                        <span>Exam Mode</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="username-input hidden" id="username-input">
+                <label for="username">Your name (optional):</label>
+                <input type="text" id="username" placeholder="Enter your name" value="guest">
+            </div>
+            
+            <button class="start-button hidden" id="start-button">Start Learning</button>
+            
+            <div class="navigation">
+                <a href="dashboard.html" class="nav-link" data-animate="fade">View Progress Dashboard</a>
+            </div>
+            
+            <!-- FAQ Section Example -->
+            <div class="faq-section" style="margin-top: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                <h2 style="color: #c9d1d9; margin-bottom: 20px; text-align: center;" data-animate>Frequently Asked Questions</h2>
+                <div class="accordion" data-animate="fade">
+                    <div class="accordion-item">
+                        <div class="accordion-header">How do I start learning a new language?</div>
+                        <div class="accordion-content">
+                            <p>Select your target language from the dropdown, choose a learning goal (Travel, Business, etc.), pick a scenario, and select your preferred learning mode. Then click "Start Learning" to begin your conversation!</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">What are the different learning modes?</div>
+                        <div class="accordion-content">
+                            <p><strong>Home Work:</strong> Casual practice with corrections<br>
+                            <strong>Série:</strong> Bilingual mode with translations<br>
+                            <strong>Importance:</strong> Full immersion in target language<br>
+                            <strong>Exam Mode:</strong> Formal practice for tests</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">How does the AI search bar work?</div>
+                        <div class="accordion-content">
+                            <p>Type @ for mentions (like @grammar, @vocabulary), / for shortcuts (like /grammar, /vocab), or ask any language learning question. The AI will provide helpful answers with examples!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>
+
